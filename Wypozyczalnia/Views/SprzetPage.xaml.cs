@@ -16,7 +16,7 @@ public partial class SprzetPage : ContentPage
         {
             using var conn = new MySqlConnection(Config.ConnectionString);
             await conn.OpenAsync();
-            string sql = @"SELECT kod, nazwa, kategoria_id, opis, czy_wypozyczone FROM sprzet";
+            string sql = @"SELECT kod, sprzet.nazwa, kategorie_sprzetu.nazwa, opis, czy_wypozyczone FROM sprzet JOIN kategorie_sprzetu ON sprzet.kategoria_id = kategorie_sprzetu.id";
 
             var SprzetList = new List<dynamic>();
 
@@ -27,11 +27,11 @@ public partial class SprzetPage : ContentPage
                 {
                     string kod = reader.GetString(0);
                     string nazwa = reader.GetString(1);
-                    int kategoriaId = reader.GetInt32(2);
+                    string kategoria = reader.GetString(2);
                     string opis = reader.GetString(3);
                     bool czyWypozyczone = reader.GetBoolean(4);
-                    
-                    SprzetList.Add(new { kod, nazwa, kategoria = kategoriaId.ToString(), opis });
+
+                    SprzetList.Add(new { kod, nazwa, kategoria, opis });
                 }
                 SprzetCollection.ItemsSource = SprzetList;
             }
