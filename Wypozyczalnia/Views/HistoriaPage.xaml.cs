@@ -30,7 +30,7 @@ public partial class HistoriaPage : ContentPage
                 while (await reader.ReadAsync())
                 {
                     int id = reader.GetInt32(0);
-                    string nazwa = reader.GetString(1);
+                    string sprzet = reader.GetString(1);
                     string osoba = reader.GetString(2);
                     string status = reader.GetString(3);
                     DateTime data_wypozyczenia = reader.GetDateTime(4);
@@ -42,7 +42,7 @@ public partial class HistoriaPage : ContentPage
                         ? ""
                         : reader.GetString(6);
 
-                    HistoriaList.Add(new { id, nazwa, osoba, status, data_wypozyczenia, data_zwrotu, notatka });
+                    HistoriaList.Add(new { id, sprzet, osoba, status, data_wypozyczenia, data_zwrotu, notatka });
                 }
                 HistoriaCollection.ItemsSource = HistoriaList;
             }
