@@ -31,7 +31,7 @@ public partial class SprzetPage : ContentPage
                     string opis = reader.GetString(3);
                     bool czyWypozyczone = reader.GetBoolean(4);
 
-                    SprzetList.Add(new { kod, nazwa, kategoria, opis });
+                    SprzetList.Add(new { kod, nazwa, kategoria, opis, czy_wypozyczone = czyWypozyczone });
                 }
                 SprzetCollection.ItemsSource = SprzetList;
             }

@@ -18,8 +18,12 @@
         <!-- Filtry -->
         <Grid Grid.Row="1" ColumnDefinitions="*,220,200,Auto" ColumnSpacing="12">
             <SearchBar x:Name="SzukajSearchBar" Grid.Column="0" Placeholder="Szukaj po nazwie lub kodzie…" />
-            <Picker x:Name="KategoriaPicker" Grid.Column="1" Title="Wszystkie kategorie" VerticalOptions="Center" />
-            <Picker x:Name="StatusPicker" Grid.Column="2" Title="Każdy status" VerticalOptions="Center" />
+            <Picker x:Name="KategoriaPicker" Grid.Column="1" Title="Wszystkie kategorie" VerticalOptions="Center">
+
+            </Picker>
+            <Picker x:Name="StatusPicker" Grid.Column="2" Title="Każdy status" VerticalOptions="Center">
+
+            </Picker>
             <Button x:Name="OdswiezButton" Grid.Column="3" Text="Odśwież" Style="{StaticResource PrzyciskDrugorzedny}" />
         </Grid>
 
